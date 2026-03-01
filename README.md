@@ -360,8 +360,6 @@ export SECUREVAULT_JWT_SECRET=<your-base64-secret>
   <img src="screenshots/vault.png" width="45%" alt="Vault Dashboard"/>
 </p>
 
-> *Replace with your own screenshots after running the app locally.*
-
 ---
 
 ## Contributing
