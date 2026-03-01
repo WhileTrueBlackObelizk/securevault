@@ -1,0 +1,40 @@
+server:
+  port: 8443
+
+spring:
+  application:
+    name: SecureVault
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:h2:file:./data/securevault;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# ── SecureVault custom properties ──────────────────────────────────
+securevault:
+  encryption:
+    key: "${ENCRYPTION_KEY}"
+  jwt:
+    secret: "${JWT_SECRET}"
+    expiration-ms: 86400000   # 24 hours
+
+logging:
+  level:
+    root: INFO
+    com.securevault: DEBUG

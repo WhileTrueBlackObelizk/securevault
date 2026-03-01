@@ -14,7 +14,6 @@
   <img src="https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F?style=flat-square&logo=spring-boot" alt="Spring Boot 3.2"/>
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License"/>
   <img src="https://img.shields.io/badge/Build-Maven-C71A36?style=flat-square&logo=apache-maven" alt="Maven"/>
-  <img src="https://github.com/YOUR_USERNAME/securevault/actions/workflows/ci.yml/badge.svg" alt="CI"/>
 </p>
 
 ---
@@ -83,30 +82,149 @@ Lombok
 
 ---
 
-## Quick Start
+## Environment - Local Development
+
+### Prerequisites
+
+- **Java 17+** — [Download](https://adoptium.net/)
+- **Maven 3.8+** — [Download](https://maven.apache.org/)
+- **OpenSSL** (macOS/Linux include it; Windows: Git Bash or WSL
+```bash
+# Generate AES-256 encryption key (32 bytes, Base64)
+ENCRYPTION_KEY=$(openssl rand -base64 32)
+echo "ENCRYPTION_KEY: $ENCRYPTION_KEY"
+
+# Generate JWT secret (64 bytes, Base64)
+JWT_SECRET=$(openssl rand -base64 64)
+echo "JWT_SECRET: $JWT_SECRET"
+```
+
+### 2. Setup Environment
+
+```bash
+# Copy example config
+cp .env.example .env
+
+# Edit .env and paste your generated keys
+# Also set SPRING_PROFILES_ACTIVE=dev for development
+nano .env
+```
+
+**⚠️ Important**: Never commit real `.env` files to version control.
 
 ### Prerequisites
 
 - **Java 17+** — [Download](https://adoptium.net/)
 - **Maven 3.8+** — [Download](https://maven.apache.org/) (or use the wrapper)
 
-### Run Locally
+### 1. Generate Security Keys
 
 ```bash
-# Clone the repository
-git clone https://github.com/YOUR_USERNAME/securevault.git
-cd securevault
+# Generate AES-256 encryption key (32 bytes, Base64)
+ENCRYPTION_KEY=$(openssl rand -base64 32)
+echo "ENCRYPTION_KEY: $ENCRYPTION_KEY"
+.
 
-# Build and run
+> ⚠️ First run: You'll get a self-signed certificate warning. This is normal for local development. Click "Accept" or "Proceed Anyway".
+
+### 4. Run with Docker
+
+```bash
+# Build and start (uses .env file for secrets)
+### 2. Setup Environment
+
+```bash
+# Copy example config
+cp .env.example .env
+
+# Edit .env and paste your generated keys
+# Also set SPRING_PROFILES_ACTIVE=dev for development
+nano .env
+```
+
+### 3. Run Locally
+
+```bash
+# Build with Maven
+mvn clean package -DskipTests
+
+# Run with dev profile (H2 console enabled)
+export SPRING_PROFILES_ACTIVE=dev
 mvn spring-boot:run
 ```
 
-Open **http://localhost:8443** in your browser. Create an account and start adding entries.
+Open **https://localhost:8443** in your browser (self-signed cert warning is normal for local dev).
 
-### Run with Docker
+### 4. Run with Docker
 
 ```bash
+# Build and start
 docker compose up --build
+
+# Stop
+docker compose down
+
+# View logs
+docker compose logs -f securevault
+```
+
+---
+
+## Deployment to Production
+
+### Prerequisites
+
+- Fresh environment with Java 17+
+- SSL/TLS certificate (or generate self-signed for testing)
+- Strong encryption key and JWT secret (use the `openssl` commands above)
+
+### Quick Start (Docker)
+
+```bash
+# Clone repository
+git clone https://github.com/your-org/securevault.git
+cd securevault
+
+# Create .env with production values
+cat > .env << EOF
+SPRING_PROFILES_ACTIVE=prod
+ENCRYPTION_KEY=$(openssl rand -base64 32)
+JWT_SECRET=$(openssl rand -base64 64)
+LOGGING_LEVEL_ROOT=WARN
+LOGGING_LEVEL_COM_SECUREVAULT=INFO
+EOF
+
+# Review settings
+cat .env
+
+# Start container
+docker compose up -d
+
+# Verify health
+curl https://localhost:8443/api/health
+
+# Check logs
+docker compose logs securevault
+```
+
+### Using Environment Variables (without .env file)
+
+```bash
+docker run -d \
+  --name securevault \
+  -p 8443:8443 \
+  -v vault-data:/app/data \
+  -e SPRING_PROFILES_ACTIVE=prod \
+  -e ENCRYPTION_KEY="your-base64-key" \
+  -e JWT_SECRET="your-base64-secret" \
+  securevault:latest
+```
+
+### Health Check
+
+```bash
+curl https://localhost:8443/api/health
+# Returns 200 OK if running
 ```
 
 ---

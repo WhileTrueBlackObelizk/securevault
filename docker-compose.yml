@@ -9,8 +9,20 @@ services:
     volumes:
       - vault-data:/app/data
     environment:
-      - SPRING_PROFILES_ACTIVE=default
+      # Load from .env file - COPY .env.example .env and set your values
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      JWT_SECRET: ${JWT_SECRET}
+      LOGGING_LEVEL_ROOT: ${LOGGING_LEVEL_ROOT:-INFO}
+      LOGGING_LEVEL_COM_SECUREVAULT: ${LOGGING_LEVEL_COM_SECUREVAULT:-DEBUG}
     restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8443/api/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
 
 volumes:
   vault-data:
+    driver: local

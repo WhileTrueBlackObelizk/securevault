@@ -26,10 +26,10 @@ spring:
 
 # ── SecureVault custom properties ──────────────────────────────────
 securevault:
-  # AES-256 key (Base64-encoded, 32 bytes) — regenerate for production!
+  # AES-256 key (Base64-encoded, 32 bytes) — set via environment variable
   encryption:
-    key: "dGhpcyBpcyBhIDMyIGJ5dGUga2V5ISEhMTIzNDU2Nzg="
+    key: "${ENCRYPTION_KEY}"
   jwt:
-    # HMAC-SHA256 secret (Base64-encoded) — regenerate for production!
-    secret: "c2VjdXJldmF1bHQtand0LXNlY3JldC1rZXktZm9yLWRldmVsb3BtZW50LW9ubHk="
+    # HMAC-SHA256 secret (Base64-encoded) — set via environment variable
+    secret: "${JWT_SECRET}"
     expiration-ms: 86400000   # 24 hours

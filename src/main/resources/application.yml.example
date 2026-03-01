@@ -1,0 +1,41 @@
+server:
+  port: 8443
+
+spring:
+  application:
+    name: SecureVault
+
+  datasource:
+    url: jdbc:h2:file:./data/securevault;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# ── SecureVault custom properties ──────────────────────────────────
+# IMPORTANT: Set these environment variables instead of hardcoding them!
+# - ENCRYPTION_KEY: Base64-encoded 32-byte AES key
+# - JWT_SECRET: Base64-encoded JWT secret key
+#
+# Generate new keys for production:
+#   openssl rand -base64 32      # For ENCRYPTION_KEY
+#   openssl rand -base64 64      # For JWT_SECRET
+#
+securevault:
+  encryption:
+    key: "${ENCRYPTION_KEY}"
+  jwt:
+    secret: "${JWT_SECRET}"
+    expiration-ms: 86400000   # 24 hours

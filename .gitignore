@@ -1,0 +1,47 @@
+# IDE & Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.iml
+
+# Build & Dependencies
+target/
+bin/
+out/
+*.class
+*.jar
+*.war
+*.ear
+.classpath
+.project
+.settings/
+
+# Logs
+*.log
+logs/
+
+# Database
+data/
+*.db
+*.h2.db
+
+# Maven
+.m2/
+
+# Environment & Secrets
+.env
+.env.local
+*.env
+!.env.example
+
+# OS
+Thumbs.db
+.AppleDouble
+.LSOverride
+
+# IDE Cache
+.cache/
+.vscode/settings.json
