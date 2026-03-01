@@ -1,0 +1,16 @@
+version: '3.9'
+
+services:
+  securevault:
+    build: .
+    container_name: securevault
+    ports:
+      - "8443:8443"
+    volumes:
+      - vault-data:/app/data
+    environment:
+      - SPRING_PROFILES_ACTIVE=default
+    restart: unless-stopped
+
+volumes:
+  vault-data:
