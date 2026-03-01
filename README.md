@@ -61,19 +61,19 @@ Lombok
 ```
 ┌─────────────────────────────────────────────────────────────────┐
 │                        Browser (SPA)                            │
-│   index.html  ←→  app.js  ←→  Fetch API + JWT Bearer Token     │
+│   index.html  ←→  app.js  ←→  Fetch API + JWT Bearer Token      │
 └──────────────────────────┬──────────────────────────────────────┘
                            │ HTTPS
 ┌──────────────────────────▼──────────────────────────────────────┐
 │                    Spring Boot Application                      │
 │                                                                 │
-│  ┌──────────────┐   ┌───────────────┐   ┌───────────────────┐  │
-│  │  Controllers  │──▶│   Services    │──▶│   Repositories    │  │
-│  │  (REST API)   │   │               │   │   (Spring Data)   │  │
-│  └──────────────┘   │  VaultService  │   └────────┬──────────┘  │
-│         ▲           │  AuthService   │            │              │
-│         │           │  EncryptionSvc │            ▼              │
-│  ┌──────┴────────┐  └───────────────┘   ┌───────────────────┐  │
+│  ┌──────────────┐   ┌───────────────┐   ┌───────────────────┐   │
+│  │  Controllers │──▶│   Services    │──▶│   Repositories    │   │
+│  │  (REST API)  │   │               │   │   (Spring Data)   │   │
+│  └──────────────┘   │  VaultService │   └────────┬──────────┘   │
+│         ▲           │  AuthService  │            │              │
+│         │           │  EncryptionSvc│            ▼              │
+│  ┌──────┴────────┐  └───────────────┘    ┌───────────────────┐  │
 │  │ JWT Filter    │                       │    H2 Database    │  │
 │  │ SecurityConfig│                       │  (file-based)     │  │
 │  └───────────────┘                       └───────────────────┘  │
