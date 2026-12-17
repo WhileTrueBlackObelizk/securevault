@@ -30,6 +30,6 @@ securevault:
   encryption:
     key: "${ENCRYPTION_KEY}"
   jwt:
-    # HMAC-SHA256 secret (Base64-encoded) — set via environment variable
+    # HMAC secret (Base64-encoded) — set via environment variable
     secret: "${JWT_SECRET}"
     expiration-ms: 86400000   # 24 hours

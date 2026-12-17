@@ -42,7 +42,7 @@ jobs:
 
       - name: Upload test results
         if: always()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: test-results-java-${{ matrix.java-version }}
           path: target/surefire-reports/
@@ -50,6 +50,9 @@ jobs:
   security-scan:
     runs-on: ubuntu-latest
     name: Security Scanning
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -61,10 +64,13 @@ jobs:
           scan-ref: '.'
           format: sarif
           output: 'trivy-results.sarif'
+        env:
+          # Avoid Maven Central rate limits (HTTP 429) when resolving pom.xml dependencies
+          TRIVY_OFFLINE_SCAN: "true"
 
       - name: Upload Trivy results to GitHub Security tab
-        uses: github/codeql-action/upload-sarif@v2
-        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        if: always() && hashFiles('trivy-results.sarif') != ''
         with:
           sarif_file: 'trivy-results.sarif'
 
