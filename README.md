@@ -6,10 +6,11 @@
 
 <p align="center">
   <strong>Encrypted Password & Notes Manager</strong><br>
-  <em>AES-256-GCM encrypted · JWT authenticated · Locally hosted · Zero knowledge</em>
+  <em>AES-256-GCM encrypted · JWT authenticated · Locally hosted · Encrypted at rest</em>
 </p>
 
 <p align="center">
+  <a href="https://github.com/WhileTrueBlackObelizk/securevault/actions/workflows/ci.yml"><img src="https://github.com/WhileTrueBlackObelizk/securevault/actions/workflows/ci.yml/badge.svg" alt="CI"/></a>
   <img src="https://img.shields.io/badge/Java-17+-orange?style=flat-square&logo=openjdk" alt="Java 17+"/>
   <img src="https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F?style=flat-square&logo=spring-boot" alt="Spring Boot 3.2"/>
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="MIT License"/>
@@ -30,14 +31,25 @@ Built as a full-stack Spring Boot application with a modern dark-themed SPA fron
 
 | Feature | Description |
 |---|---|
-| 🔐 **AES-256-GCM Encryption** | Every entry is encrypted with a unique IV — identical plaintext produces different ciphertext |
-| 🎫 **JWT Authentication** | Stateless auth with HMAC-SHA256 signed tokens (24h expiry) |
+| 🔐 **AES-256-GCM Encryption** | The content of every entry is encrypted with a unique IV — identical plaintext produces different ciphertext |
+| 🎫 **JWT Authentication** | Stateless auth with HMAC-signed tokens (24h expiry) |
 | 🔒 **BCrypt Password Hashing** | 12-round BCrypt for user passwords — never stored in plain text |
 | 📂 **Category Organization** | Passwords, Notes, Cards, Identity — with instant filtering |
 | 🎨 **Modern Dark UI** | Glassmorphism design, smooth animations, fully responsive |
 | 🐳 **Docker Ready** | Multi-stage build, non-root container, one-command deployment |
 | ✅ **Tested** | Unit + integration tests with JUnit 5, MockMvc, and Spring Security Test |
 | ⚡ **CI/CD** | GitHub Actions pipeline — build, test, report on every push |
+
+---
+
+## Security model
+
+- **What is encrypted:** the `content` field of each vault entry is encrypted with AES-256-GCM (128-bit tag) before it is persisted. Title, category and URL are stored unencrypted.
+- **IV handling:** a fresh random 12-byte IV (`SecureRandom`) is generated for every encryption and stored Base64-encoded next to the ciphertext.
+- **Key location:** the AES key is supplied to the server via the `ENCRYPTION_KEY` environment variable. Anyone who controls the server or this key can decrypt all entries — this is encryption at rest, not zero-knowledge.
+- **Password hashing:** user passwords are hashed with BCrypt (strength 12).
+- **JWT:** stateless tokens signed with an HMAC key derived from `JWT_SECRET` (jjwt selects the HMAC-SHA variant by key length; the documented 64-byte secret yields HS512), valid for 24 hours.
+- **Possible next step:** derive the vault key client-side from the master password (e.g. Argon2/PBKDF2) for true zero-knowledge.
 
 ---
 

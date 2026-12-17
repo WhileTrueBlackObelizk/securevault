@@ -280,6 +280,8 @@ server:
     key-store-type: PKCS12
 ```
 
+`KEYSTORE_PASSWORD` is required when running with the `prod` profile; there is no default, and the app will not start without it.
+
 ---
 
 ## Security Best Practices

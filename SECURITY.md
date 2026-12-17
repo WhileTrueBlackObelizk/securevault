@@ -22,8 +22,9 @@ We will respond within 48 hours and provide updates every 5 days.
 ### Encryption & Hashing
 - ✅ **AES-256-GCM** for vault entries (authenticated encryption)
 - ✅ **BCrypt (cost 12)** for password storage
-- ✅ **HMAC-SHA256** for JWT signing
+- ✅ **HMAC-SHA** JWT signing (variant chosen by secret length; 64-byte secret gives HS512)
 - ✅ **Random 12-byte IV** per encrypted entry
+- ℹ️ The AES key is server-side (`ENCRYPTION_KEY`): this is encryption at rest, not zero-knowledge. Only entry content is encrypted; title, category and URL are not.
 
 ### Authentication & Authorization
 - ✅ **Stateless JWT** with 24-hour expiration
